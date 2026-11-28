@@ -1029,10 +1029,23 @@
       </div>
 
       <!-- Video Player Area -->
-      <div class="flex-1 bg-black rounded-xl overflow-hidden relative flex items-center justify-center">
+      <div class="flex-1 bg-black rounded-xl overflow-hidden relative flex items-center justify-center p-4">
         <video id="videoModalPlayer" controls playsinline preload="auto" class="w-full h-full object-contain" ondblclick="requestPlayerFullscreen()">
           Your browser does not support HTML5 video.
         </video>
+        <!-- Fallback if large video exceeds GitHub 100MB limit -->
+        <div id="videoErrorNotice" class="hidden text-center max-w-md space-y-4 p-6 bg-card/90 border border-border rounded-2xl shadow-2xl">
+          <div class="w-14 h-14 rounded-full bg-accent/15 text-accent flex items-center justify-center mx-auto text-2xl">
+            <i class="fa-solid fa-code-branch"></i>
+          </div>
+          <div>
+            <h4 class="text-base font-bold text-white">Full Project Source Code & Documentation</h4>
+            <p class="text-xs text-gray-400 mt-1">This high-definition industrial video is documented alongside the complete open-source codebase and firmware on GitHub.</p>
+          </div>
+          <a id="videoErrorRepoBtn" href="https://github.com/krayemlouey" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-accent text-deep font-bold font-mono text-xs hover:bg-white transition shadow-[0_0_20px_rgba(0,229,255,0.4)]">
+            <i class="fa-brands fa-github text-sm"></i> Open GitHub Repository
+          </a>
+        </div>
       </div>
 
       <!-- Modal Footer -->
@@ -1159,12 +1172,27 @@
     });
 
     // --- VIDEO MODAL & FULLSCREEN LOGIC ---
-    function openVideoModal(src, title) {
+    function openVideoModal(src, title, repoUrl) {
       const player = document.getElementById('videoModalPlayer');
-      // Set direct source on video element to guarantee HTML5 playback
+      const errBox = document.getElementById('videoErrorNotice');
+      if (errBox) errBox.classList.add('hidden');
+      player.classList.remove('hidden');
+
       player.src = encodeURI(src);
       document.getElementById('videoModalTitle').innerText = title;
       document.getElementById('videoModal').classList.add('active');
+      
+      player.onerror = function() {
+        player.classList.add('hidden');
+        if (errBox) {
+          errBox.classList.remove('hidden');
+          const repoBtn = document.getElementById('videoErrorRepoBtn');
+          if (repoBtn) {
+            repoBtn.href = repoUrl || 'https://github.com/krayemlouey';
+          }
+        }
+      };
+
       player.load();
       player.play().catch(e => {
         console.log('Autoplay deferred or pending user interaction:', e);
