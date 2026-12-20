@@ -24,10 +24,10 @@
             deep: '#FFFFFF',
             surface: '#F8FAFC',
             card: '#FFFFFF',
-            border: '#E2E8F0',
-            accent: '#2563EB',
-            textMain: '#0F172A',
-            textMuted: '#64748B'
+            border: '#CBD5E1',
+            accent: '#1D4ED8',
+            textMain: '#020617',
+            textMuted: '#475569'
           },
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
@@ -63,13 +63,13 @@
     /* Clean minimalist white card */
     .pro-card {
       background-color: #FFFFFF;
-      border: 1px solid #E2E8F0;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      border: 1px solid #CBD5E1;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .pro-card:hover {
-      border-color: #94A3B8;
-      box-shadow: 0 6px 18px -6px rgba(15, 23, 42, 0.08);
+      border-color: #1D4ED8;
+      box-shadow: 0 8px 20px -8px rgba(29, 78, 216, 0.14);
     }
 
     /* Modal styling */
@@ -197,13 +197,13 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <!-- ENIM -->
           <div class="pro-card rounded-2xl p-4 flex flex-col justify-between gap-2.5">
-            <div class="flex items-center justify-between text-[10px] font-mono text-textMuted">
-              <span class="uppercase tracking-wider">Engineering Cycle</span>
-              <span>2024 – 2026</span>
+            <div class="flex items-center justify-between text-[10px] font-mono">
+              <span class="uppercase tracking-wider font-bold text-accent">Engineering Cycle</span>
+              <span class="text-slate-600 font-semibold">2024 – 2026</span>
             </div>
             <div>
-              <h3 class="text-sm font-semibold text-slate-900 leading-snug">École Nationale d'Ingénieurs de Monastir (ENIM)</h3>
-              <p class="text-[11px] text-textMuted font-mono mt-0.5">National Engineering Degree • Embedded Systems</p>
+              <h3 class="text-sm font-bold text-slate-950 leading-snug">École Nationale d'Ingénieurs de Monastir (ENIM)</h3>
+              <p class="text-[11px] text-slate-600 font-mono mt-0.5">National Engineering Degree • Embedded Systems</p>
             </div>
             <div class="bg-surface rounded-xl p-2.5 border border-border flex items-center justify-between gap-3">
               <div class="bg-white px-2.5 py-1.5 rounded-lg border border-border">
@@ -220,15 +220,15 @@
 
           <!-- IPEIN -->
           <div class="pro-card rounded-2xl p-4 flex flex-col justify-between gap-2">
-            <div class="flex items-center justify-between text-[10px] font-mono text-textMuted">
-              <span class="uppercase tracking-wider">Preparatory Classes (CPGE)</span>
-              <span>2022 – 2024</span>
+            <div class="flex items-center justify-between text-[10px] font-mono">
+              <span class="uppercase tracking-wider font-bold text-accent">Preparatory Classes (CPGE)</span>
+              <span class="text-slate-600 font-semibold">2022 – 2024</span>
             </div>
             <div>
-              <h3 class="text-sm font-semibold text-slate-900 leading-snug">IPEIN Nabeul</h3>
-              <p class="text-[11px] text-textMuted font-mono mt-0.5">Filière Physique-Technologie (PT)</p>
+              <h3 class="text-sm font-bold text-slate-950 leading-snug">IPEIN Nabeul</h3>
+              <p class="text-[11px] text-slate-600 font-mono mt-0.5">Filière Physique-Technologie (PT)</p>
             </div>
-            <p class="text-xs text-slate-600 leading-relaxed">
+            <p class="text-xs text-slate-700 leading-relaxed">
               Intensive two-year curriculum in mathematics, physics, and engineering sciences. Passed the National Engineering Competitive Exam (Concours National).
             </p>
           </div>
@@ -237,18 +237,18 @@
         <!-- Industrial Experience / Internships (Requested Order & Dates) -->
         <div class="pro-card rounded-2xl p-4 flex-1 flex flex-col justify-between gap-2">
           <div class="flex items-center justify-between border-b border-border pb-2">
-            <h2 class="text-sm font-semibold text-slate-900">Industrial Experience &amp; Internships</h2>
-            <span class="text-[11px] font-mono text-textMuted">3 Internships</span>
+            <h2 class="text-sm font-bold text-slate-950 border-l-4 border-accent pl-2.5">Industrial Experience &amp; Internships</h2>
+            <span class="text-[11px] font-mono text-slate-600 font-semibold">3 Internships</span>
           </div>
 
           <div class="space-y-2">
             <!-- 1st: FPGA Hardware Acceleration Intern — ELYOS DIGITAL (Juin - Juillet 2026, 2 mois) -->
             <div class="p-2.5 rounded-xl bg-surface border border-border space-y-1">
               <div class="flex items-center justify-between gap-2">
-                <h3 class="text-xs font-semibold text-slate-900">FPGA Hardware Acceleration Intern — ELYOS DIGITAL</h3>
-                <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-white text-slate-700 border border-border whitespace-nowrap">Juin – Juillet 2026 • 2 Mois</span>
+                <h3 class="text-xs font-bold text-slate-950">FPGA Hardware Acceleration Intern — ELYOS DIGITAL</h3>
+                <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-white text-slate-800 border border-border font-semibold whitespace-nowrap">Juin – Juillet 2026 • 2 Mois</span>
               </div>
-              <p class="text-[11px] text-slate-600 leading-relaxed">
+              <p class="text-[11px] text-slate-700 leading-relaxed">
                 Hardware design of dedicated computing cores for Deep Learning inference acceleration on FPGA using systolic matrix multipliers and pipelined DSP architectures.
               </p>
             </div>
@@ -256,10 +256,10 @@
             <!-- 2nd: Embedded & Automotive Systems Intern — EMKA MED (Août - Septembre 2026, 2 mois) -->
             <div class="p-2.5 rounded-xl bg-surface border border-border space-y-1">
               <div class="flex items-center justify-between gap-2">
-                <h3 class="text-xs font-semibold text-slate-900">Embedded &amp; Automotive Systems Intern — EMKA MED</h3>
-                <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-white text-slate-700 border border-border whitespace-nowrap">Août – Septembre 2026 • 2 Mois</span>
+                <h3 class="text-xs font-bold text-slate-950">Embedded &amp; Automotive Systems Intern — EMKA MED</h3>
+                <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-white text-slate-800 border border-border font-semibold whitespace-nowrap">Août – Septembre 2026 • 2 Mois</span>
               </div>
-              <p class="text-[11px] text-slate-600 leading-relaxed">
+              <p class="text-[11px] text-slate-700 leading-relaxed">
                 Dual-core STM32H747I automotive instrument cluster (TouchGFX) synchronized via CAN bus with an NVIDIA Jetson Nano for AI driver monitoring.
               </p>
             </div>
@@ -267,10 +267,10 @@
             <!-- 3rd (Bottom): PCB Defect Inspection & Rust Backend — EMKA MED (2025, 2 mois) -->
             <div class="p-2.5 rounded-xl bg-surface border border-border space-y-1">
               <div class="flex items-center justify-between gap-2">
-                <h3 class="text-xs font-semibold text-slate-900">PCB Defect Inspection &amp; Rust Backend — EMKA MED</h3>
-                <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-white text-slate-700 border border-border whitespace-nowrap">2025 • 2 Mois</span>
+                <h3 class="text-xs font-bold text-slate-950">PCB Defect Inspection &amp; Rust Backend — EMKA MED</h3>
+                <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-white text-slate-800 border border-border font-semibold whitespace-nowrap">2025 • 2 Mois</span>
               </div>
-              <p class="text-[11px] text-slate-600 leading-relaxed">
+              <p class="text-[11px] text-slate-700 leading-relaxed">
                 Automated optical inspection system for manufacturing defect classification. Integrates OpenCV image processing pipelines with a high-speed, memory-safe Rust backend and ESP32 camera triggers.
               </p>
             </div>
@@ -284,7 +284,7 @@
     <div id="view-projects" class="max-w-6xl w-full mx-auto my-auto space-y-4 hidden">
 
       <div class="flex items-center justify-between pb-3 border-b border-border">
-        <h2 class="text-xl font-bold text-slate-900">Engineering Projects &amp; Internships</h2>
+        <h2 class="text-xl font-bold text-slate-950 border-l-4 border-accent pl-3">Engineering Projects &amp; Internships</h2>
 
         <!-- Pagination Controls (2 Pages) -->
         <div class="flex items-center gap-2 font-mono text-xs">
@@ -552,8 +552,8 @@
     <div id="view-certifications" class="max-w-6xl w-full mx-auto my-auto space-y-4 hidden">
 
       <div class="flex items-center justify-between pb-2 border-b border-border">
-        <h2 class="text-xl font-bold text-slate-900">Verified Certifications &amp; Languages</h2>
-        <span class="text-xs font-mono text-textMuted">Click any certificate to enlarge</span>
+        <h2 class="text-xl font-bold text-slate-950 border-l-4 border-accent pl-3">Verified Certifications &amp; Languages</h2>
+        <span class="text-xs font-mono text-slate-600 font-medium">Click any certificate to enlarge</span>
       </div>
 
       <!-- 7 Certifications in compact 4-column grid -->
@@ -650,25 +650,25 @@
       <!-- Languages Section -->
       <div class="pro-card rounded-2xl p-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <h3 class="text-sm font-semibold text-slate-900 flex items-center gap-2">
-            <i class="fa-solid fa-language text-textMuted"></i> Langues
+          <h3 class="text-sm font-bold text-slate-950 border-l-4 border-accent pl-2.5 flex items-center gap-2">
+            <i class="fa-solid fa-language text-accent"></i> Langues
           </h3>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 flex-1 max-w-3xl font-mono text-xs">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 flex-1 max-w-4xl font-mono text-xs">
             <div class="px-3 py-2 rounded-xl bg-surface border border-border flex items-center justify-between gap-2">
-              <span class="text-slate-900 font-semibold">Arabe</span>
-              <span class="text-[11px] text-textMuted">Langue maternelle</span>
+              <span class="text-slate-950 font-bold">Arabe</span>
+              <span class="text-[11px] text-slate-600">Langue maternelle</span>
             </div>
             <div class="px-3 py-2 rounded-xl bg-surface border border-border flex items-center justify-between gap-2">
-              <span class="text-slate-900 font-semibold">Français</span>
-              <span class="text-[11px] text-textMuted">Courant</span>
+              <span class="text-slate-950 font-bold">Français</span>
+              <span class="text-[11px] text-slate-600">Courant</span>
             </div>
             <div class="px-3 py-2 rounded-xl bg-surface border border-border flex items-center justify-between gap-2">
-              <span class="text-slate-900 font-semibold">Anglais</span>
-              <span class="text-[11px] text-textMuted">Courant</span>
+              <span class="text-slate-950 font-bold">Anglais</span>
+              <span class="text-[11px] text-slate-600">Courant</span>
             </div>
             <div class="px-3 py-2 rounded-xl bg-surface border border-border flex items-center justify-between gap-2">
-              <span class="text-slate-900 font-semibold">Allemand</span>
-              <span class="text-[11px] text-textMuted">Élémentaire</span>
+              <span class="text-slate-950 font-bold">Allemand</span>
+              <span class="text-[11px] text-slate-600">Élémentaire</span>
             </div>
           </div>
         </div>
