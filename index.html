@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Louey Krayem | Embedded Software Engineer</title>
-  <meta name="description" content="Louey Krayem - Embedded Software Engineering, Final-Year Student at ENIM (CTI & EUR-ACE accredited). Automotive FOTA, Dual-Core STM32, NVIDIA Jetson, FPGA, CAN Bus.">
-  
+  <title>Louey Krayem | Embedded Systems Engineer</title>
+  <meta name="description" content="Louey Krayem - Final-Year Electrical Engineering Student || Embedded Systems | FPGA | Embedded Linux | AI-Powered | IoT Applications">
+
   <!-- Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  
+
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -22,15 +22,13 @@
       theme: {
         extend: {
           colors: {
-            deep: '#0B0F19',
+            deep: '#0A0E17',
             surface: '#111827',
-            card: '#162032',
-            cardHover: '#1C2940',
-            border: '#243247',
-            accent: '#38BDF8',       /* Clean Refined Engineering Sky Blue */
-            accentDim: 'rgba(56, 189, 248, 0.12)',
-            emerald: '#10B981',
-            textMain: '#F1F5F9',
+            card: '#151E2E',
+            border: '#233044',
+            accent: '#3B82F6',
+            accentSoft: '#60A5FA',
+            textMain: '#F8FAFC',
             textMuted: '#94A3B8'
           },
           fontFamily: {
@@ -44,24 +42,34 @@
 
   <style>
     body {
-      background-color: #0B0F19;
-      color: #F1F5F9;
+      background-color: #0A0E17;
+      color: #F8FAFC;
       font-family: 'Inter', sans-serif;
-    }
-    
-    /* Clean subtle grid */
-    .bg-grid {
-      background-size: 30px 30px;
-      background-image: 
-        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
     }
 
     /* Tab switcher active */
     .tab-btn.active {
-      background-color: #38BDF8;
-      color: #0B0F19;
+      background-color: #F8FAFC;
+      color: #0A0E17;
       font-weight: 600;
+    }
+
+    /* Pagination pill active */
+    .page-btn.active {
+      background-color: #F8FAFC;
+      color: #0A0E17;
+      border-color: #F8FAFC;
+      font-weight: 600;
+    }
+
+    /* Clean minimalist card */
+    .pro-card {
+      background-color: #151E2E;
+      border: 1px solid #233044;
+      transition: border-color 0.2s ease;
+    }
+    .pro-card:hover {
+      border-color: #3B82F6;
     }
 
     /* Modal styling */
@@ -69,8 +77,8 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(5, 8, 15, 0.92);
-      backdrop-filter: blur(10px);
+      background: rgba(6, 9, 15, 0.92);
+      backdrop-filter: blur(8px);
       z-index: 9999;
       align-items: center;
       justify-content: center;
@@ -80,518 +88,617 @@
       display: flex;
     }
 
-    /* Custom subtle scrollbar */
+    /* Subtle scrollbar for small screens only */
     ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+      width: 5px;
+      height: 5px;
     }
     ::-webkit-scrollbar-track {
-      background: #0B0F19;
+      background: #0A0E17;
     }
     ::-webkit-scrollbar-thumb {
-      background: #243247;
+      background: #233044;
       border-radius: 4px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #38BDF8;
     }
   </style>
 </head>
-<body class="h-full flex flex-col bg-deep text-textMain bg-grid antialiased">
+<body class="h-screen overflow-hidden flex flex-col bg-deep text-textMain antialiased">
 
-  <!-- NAVIGATION HEADER -->
-  <header class="h-16 flex-shrink-0 border-b border-border bg-surface/90 backdrop-blur-md px-4 lg:px-8 flex items-center justify-between z-50">
-    <div class="flex items-center gap-3">
-      <img src="assets/profile.jpg" alt="Louey Krayem" class="w-9 h-9 rounded-full object-cover border border-border">
-      <div>
-        <div class="flex items-center gap-2">
-          <span class="font-bold text-white tracking-wide text-sm">Louey Krayem</span>
-          <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-emerald/15 text-emerald border border-emerald/30 font-semibold">
-            Looking for 6-Month PFE Internship
-          </span>
-        </div>
-        <p class="text-[11px] text-textMuted hidden sm:block">Embedded Software Engineer • ENIM (CTI & EUR-ACE®)</p>
+  <!-- NAVIGATION HEADER (Exact Order: Présentation -> Projects -> Certifications) -->
+  <header class="h-14 flex-shrink-0 border-b border-border bg-surface/95 backdrop-blur-md px-4 lg:px-8 flex items-center justify-between gap-3 z-50">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <img src="assets/profile.jpg" alt="Louey Krayem" class="w-8 h-8 rounded-full object-cover border border-border flex-shrink-0">
+      <div class="min-w-0">
+        <span class="font-semibold text-white tracking-tight text-sm truncate block">Louey Krayem</span>
       </div>
     </div>
 
-    <!-- 2 MAIN TABS SWITCHER -->
-    <div class="flex items-center bg-card p-1 rounded-xl border border-border text-xs font-mono">
-      <button onclick="switchTab('profile')" id="tab-profile" class="tab-btn active px-4 py-1.5 rounded-lg transition">
-        <i class="fa-solid fa-user mr-1.5"></i> Profile & Education
+    <!-- 3 MAIN TABS SWITCHER -->
+    <nav class="flex items-center bg-deep p-1 rounded-xl border border-border text-xs font-mono flex-shrink-0">
+      <button onclick="switchTab('presentation')" id="tab-presentation" class="tab-btn active px-3 sm:px-4 py-1.5 rounded-lg transition">
+        Présentation
       </button>
-      <button onclick="switchTab('projects')" id="tab-projects" class="tab-btn px-4 py-1.5 rounded-lg transition text-textMuted hover:text-white">
-        <i class="fa-solid fa-code mr-1.5"></i> Projects & Internships
+      <button onclick="switchTab('projects')" id="tab-projects" class="tab-btn px-3 sm:px-4 py-1.5 rounded-lg transition text-textMuted hover:text-white">
+        Projects
       </button>
-    </div>
+      <button onclick="switchTab('certifications')" id="tab-certifications" class="tab-btn px-3 sm:px-4 py-1.5 rounded-lg transition text-textMuted hover:text-white">
+        Certifications
+      </button>
+    </nav>
 
     <!-- Direct Contact & GitHub Links -->
-    <div class="flex items-center gap-2">
-      <a href="tel:+21693009355" class="hidden md:flex items-center gap-1.5 px-3 py-1.5 bg-card border border-border hover:border-accent hover:text-accent rounded-lg text-xs font-mono transition">
-        <i class="fa-solid fa-phone text-accent"></i> +216 93 009 355
+    <div class="flex items-center gap-2 flex-shrink-0">
+      <a href="mailto:loueykrayem@gmail.com" class="hidden lg:flex items-center gap-1.5 px-2.5 py-1 bg-card border border-border hover:border-slate-500 rounded-lg text-xs font-mono text-slate-200 transition">
+        <i class="fa-solid fa-envelope text-textMuted"></i> Email
       </a>
-      <a href="https://github.com/krayemlouey" target="_blank" class="flex items-center gap-1.5 px-3 py-1.5 bg-card border border-border hover:border-accent hover:text-accent rounded-lg text-xs font-mono transition">
-        <i class="fa-brands fa-github text-sm"></i> GitHub
+      <a href="tel:+21693009355" class="hidden xl:flex items-center gap-1.5 px-2.5 py-1 bg-card border border-border hover:border-slate-500 rounded-lg text-xs font-mono text-slate-200 transition">
+        <i class="fa-solid fa-phone text-textMuted"></i> +216 93 009 355
+      </a>
+      <a href="https://github.com/krayemlouey" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 px-2.5 py-1 bg-card border border-border hover:border-slate-500 rounded-lg text-xs font-mono text-slate-200 transition">
+        <i class="fa-brands fa-github text-sm"></i> <span class="hidden sm:inline">GitHub</span>
       </a>
     </div>
   </header>
 
-  <!-- MAIN CONTENT CONTAINER (2 VIEWS) -->
-  <main class="flex-1 overflow-y-auto p-4 md:p-8">
-    
-    <!-- ================= VIEW 1: PROFILE, EDUCATION & CERTIFICATIONS ================= -->
-    <div id="view-profile" class="max-w-6xl mx-auto space-y-8">
-      
-      <!-- Top Introduction & About -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        
-        <!-- Left: Executive Summary -->
-        <div class="lg:col-span-7 bg-card border border-border rounded-2xl p-6 space-y-4">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accentDim border border-accent/30 text-accent font-mono text-xs font-medium">
-            <span>Embedded Systems Engineering</span>
-          </div>
+  <!-- MAIN CONTENT CONTAINER (Fits viewport without vertical scrolling on desktop) -->
+  <main id="main-scroll" class="flex-1 overflow-y-auto lg:overflow-hidden p-4 lg:p-6 flex flex-col justify-between">
 
-          <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Louey Krayem
-          </h1>
+    <!-- ================= VIEW 1: PRÉSENTATION ================= -->
+    <div id="view-presentation" class="max-w-6xl w-full mx-auto my-auto grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
 
-          <p class="text-sm sm:text-base text-gray-300 leading-relaxed">
-            Final-year Embedded Systems Engineering student at <strong class="text-white">École Nationale d'Ingénieurs de Monastir (ENIM)</strong>. 
-            Passionate about real-time firmware development, multi-core microcontroller architectures, automotive networks, and hardware-software co-design. 
-            Combining rigorous academic foundations with proven hands-on industrial internship experience.
-          </p>
+      <!-- Left Column: Hero with Large Portrait + Contact -->
+      <div class="lg:col-span-5 pro-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+        <div class="flex flex-col items-center text-center gap-3">
+          <!-- Large Prominent Portrait -->
+          <img src="assets/profile.jpg" alt="Louey Krayem" class="w-36 h-36 sm:w-44 sm:h-44 rounded-2xl object-cover border-2 border-slate-600 shadow-xl">
 
-          <p class="text-xs font-mono text-emerald flex items-center gap-2 font-semibold">
-            <span class="w-2 h-2 rounded-full bg-emerald animate-pulse"></span>
-            Actively seeking a 6-month Graduation Internship (PFE) starting early 2026.
-          </p>
-
-          <!-- Contact Information Grid -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-border font-mono text-xs">
-            <div class="p-2.5 bg-surface rounded-xl border border-border/80">
-              <span class="text-textMuted block text-[10px]">PHONE / WHATSAPP</span>
-              <a href="tel:+21693009355" class="text-white hover:text-accent font-semibold">+216 93 009 355</a>
-            </div>
-            <div class="p-2.5 bg-surface rounded-xl border border-border/80">
-              <span class="text-textMuted block text-[10px]">EMAIL</span>
-              <a href="mailto:loueykrayem@gmail.com" class="text-white hover:text-accent font-semibold truncate block">loueykrayem@gmail.com</a>
-            </div>
-            <div class="p-2.5 bg-surface rounded-xl border border-border/80">
-              <span class="text-textMuted block text-[10px]">LOCATION</span>
-              <span class="text-white font-semibold">Monastir / Tunis, TN</span>
-            </div>
-          </div>
-
-          <!-- Technical Skills Badges -->
-          <div class="pt-2">
-            <span class="text-[11px] font-mono text-textMuted uppercase tracking-wider block mb-2 font-semibold">Key Technical Competencies</span>
-            <div class="flex flex-wrap gap-1.5 font-mono text-xs">
-              <span class="px-2.5 py-1 bg-surface border border-border rounded-lg text-gray-300">C / C++ (Embedded)</span>
-              <span class="px-2.5 py-1 bg-surface border border-border rounded-lg text-gray-300">FreeRTOS</span>
-              <span class="px-2.5 py-1 bg-surface border border-border rounded-lg text-gray-300">STM32H7 Dual-Core</span>
-              <span class="px-2.5 py-1 bg-surface border border-border rounded-lg text-gray-300">CAN 2.0B / CAN-FD</span>
-              <span class="px-2.5 py-1 bg-surface border border-border rounded-lg text-gray-300">FPGA (VHDL / Verilog)</span>
-              <span class="px-2.5 py-1 bg-surface border border-border rounded-lg text-gray-300">NVIDIA Jetson Nano</span>
-              <span class="px-2.5 py-1 bg-surface border border-border rounded-lg text-gray-300">Rust</span>
-              <span class="px-2.5 py-1 bg-surface border border-border rounded-lg text-gray-300">OpenCV</span>
-              <span class="px-2.5 py-1 bg-surface border border-border rounded-lg text-gray-300">Linux / Shell</span>
-            </div>
-          </div>
-
-          <div class="pt-2">
-            <button onclick="switchTab('projects')" class="px-5 py-2.5 rounded-xl bg-accent text-deep font-bold font-mono text-xs hover:bg-white transition flex items-center gap-2">
-              <span>View Projects & Video Demonstrations</span> <i class="fa-solid fa-arrow-right"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- Right: Academic Background with Large ENIM & CTI Logos -->
-        <div class="lg:col-span-5 space-y-4">
-          
-          <!-- ENIM Card -->
-          <div class="bg-card border border-border rounded-2xl p-5 space-y-4">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-mono text-accent font-semibold uppercase tracking-wider">Engineering Cycle (Current)</span>
-              <span class="text-xs font-mono text-textMuted">2024 - 2026</span>
-            </div>
-
-            <div>
-              <h3 class="text-lg font-bold text-white">École Nationale d'Ingénieurs de Monastir (ENIM)</h3>
-              <p class="text-xs text-textMuted font-mono mt-0.5">National Engineering Degree in Embedded Systems (Diplôme National d'Ingénieur)</p>
-            </div>
-
-            <!-- Prominent Logo Display: Large ENIM on top, CTI/EUR-ACE directly below it -->
-            <div class="bg-surface rounded-xl p-4 border border-border space-y-3">
-              <div class="flex items-center justify-center py-1">
-                <!-- Large ENIM Logo -->
-                <div class="bg-white p-2.5 rounded-xl border border-border flex items-center justify-center shadow-md">
-                  <img src="assets/logo_enim.jpg" alt="ENIM Logo" class="h-14 w-auto object-contain">
-                </div>
-              </div>
-
-              <!-- Directly Below: CTI / EUR-ACE Accreditation Label -->
-              <div class="pt-2 border-t border-border/80 flex items-center justify-between gap-3">
-                <div class="flex items-center gap-2">
-                  <div class="bg-white p-1 rounded-lg border border-border">
-                    <img src="assets/logo_eurace.webp" alt="EUR-ACE / CTI Label" class="h-7 w-auto object-contain">
-                  </div>
-                  <div>
-                    <span class="text-[11px] font-mono font-bold text-white block">Accrédité CTI & EUR-ACE®</span>
-                    <span class="text-[10px] text-textMuted block">European Engineering Master Standard</span>
-                  </div>
-                </div>
-                <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-emerald/15 text-emerald border border-emerald/30 font-semibold">VERIFIED</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Preparatory School (IPEIN) Card -->
-          <div class="bg-card border border-border rounded-2xl p-5 space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-mono text-accent font-semibold uppercase tracking-wider">Preparatory Classes (CPGE)</span>
-              <span class="text-xs font-mono text-textMuted">2022 - 2024</span>
-            </div>
-
-            <h3 class="text-base font-bold text-white">Institut Préparatoire aux Études d'Ingénieurs de Nabeul (IPEIN)</h3>
-            <p class="text-xs text-textMuted font-mono">
-              Filière Physique-Technologie (PT) • Classes Préparatoires aux Grandes Écoles d'Ingénieurs
+          <div class="space-y-1.5">
+            <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Louey Krayem</h1>
+            <p class="text-xs font-mono text-accentSoft leading-relaxed">
+              Final-Year Electrical Engineering Student || Embedded Systems | FPGA | Embedded Linux | AI-Powered | IoT Applications
             </p>
-            <p class="text-xs text-gray-300 leading-relaxed pt-1">
-              Intensive two-year curriculum in advanced mathematics, physics, mechanics, and engineering sciences. Successfully passed the National Engineering Competitive Exam (Concours National).
+            <p class="text-[11px] font-mono text-slate-300 flex items-center justify-center gap-2 pt-0.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              Seeking 6-Month PFE Graduation Internship (2026)
             </p>
           </div>
-
         </div>
 
-      </div>
-
-      <!-- Verified Certifications Section (Clean, strictly verified certs, no FOTA dossier) -->
-      <div class="space-y-4 pt-4 border-t border-border">
-        <div class="flex items-center justify-between">
-          <div>
-            <h2 class="text-xl font-bold text-white">Verified Certifications</h2>
-            <p class="text-xs text-textMuted font-mono">Click on any certificate to view high-resolution credential</p>
+        <!-- Contact Information Grid -->
+        <div class="grid grid-cols-1 gap-2 font-mono text-xs pt-3 border-t border-border">
+          <a href="tel:+21693009355" class="px-3 py-2 bg-surface rounded-xl border border-border hover:border-slate-500 transition flex items-center justify-between">
+            <span class="text-textMuted text-[10px]">PHONE / WHATSAPP</span>
+            <span class="text-white font-medium">+216 93 009 355</span>
+          </a>
+          <a href="mailto:loueykrayem@gmail.com" class="px-3 py-2 bg-surface rounded-xl border border-border hover:border-slate-500 transition flex items-center justify-between">
+            <span class="text-textMuted text-[10px]">EMAIL</span>
+            <span class="text-white font-medium truncate">loueykrayem@gmail.com</span>
+          </a>
+          <div class="px-3 py-2 bg-surface rounded-xl border border-border flex items-center justify-between">
+            <span class="text-textMuted text-[10px]">LOCATION</span>
+            <span class="text-white font-medium">Monastir / Tunis, TN</span>
           </div>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5">
-          
-          <!-- Cert 1: Linux -->
-          <div class="bg-card border border-border rounded-xl p-3 hover:border-accent transition cursor-pointer flex flex-col justify-between" onclick="openImageModal('assets/certif_linux.jpg', 'Linux Administration & Shell Scripting')">
-            <div class="aspect-[4/3] rounded-lg overflow-hidden bg-black/40 mb-2 border border-border">
-              <img src="assets/certif_linux.jpg" alt="Linux Certificate" class="w-full h-full object-cover">
-            </div>
-            <div>
-              <div class="flex items-center justify-between text-[10px] font-mono text-emerald font-semibold">
-                <span>LINUX / SYSADMIN</span>
-                <a href="assets/certif_linux.pdf" download onclick="event.stopPropagation()" class="text-textMuted hover:text-white" title="Download PDF"><i class="fa-solid fa-download"></i></a>
-              </div>
-              <h4 class="text-xs font-bold text-white mt-0.5 truncate">Linux Administration</h4>
-            </div>
-          </div>
-
-          <!-- Cert 2: Altium -->
-          <div class="bg-card border border-border rounded-xl p-3 hover:border-accent transition cursor-pointer flex flex-col justify-between" onclick="openImageModal('assets/certif_altium.png', 'Altium Designer & LTspice (23h)')">
-            <div class="aspect-[4/3] rounded-lg overflow-hidden bg-black/40 mb-2 border border-border">
-              <img src="assets/certif_altium.png" alt="Altium Certificate" class="w-full h-full object-cover">
-            </div>
-            <div>
-              <div class="flex items-center justify-between text-[10px] font-mono text-accent font-semibold">
-                <span>PCB DESIGN</span>
-                <span class="text-textMuted">23h</span>
-              </div>
-              <h4 class="text-xs font-bold text-white mt-0.5 truncate">Altium & LTspice</h4>
-            </div>
-          </div>
-
-          <!-- Cert 3: GitHub Actions -->
-          <div class="bg-card border border-border rounded-xl p-3 hover:border-accent transition cursor-pointer flex flex-col justify-between" onclick="openImageModal('assets/UC-25952080-2b6b-4555-94b2-e032ccf4b4f7.jpg', 'GitHub Actions: CI/CD Pipelines')">
-            <div class="aspect-[4/3] rounded-lg overflow-hidden bg-black/40 mb-2 border border-border">
-              <img src="assets/UC-25952080-2b6b-4555-94b2-e032ccf4b4f7.jpg" alt="GitHub Actions" class="w-full h-full object-cover">
-            </div>
-            <div>
-              <div class="text-[10px] font-mono text-textMuted font-semibold">CI/CD DEVOPS</div>
-              <h4 class="text-xs font-bold text-white mt-0.5 truncate">GitHub Actions CI/CD</h4>
-            </div>
-          </div>
-
-          <!-- Cert 4: Machine Learning -->
-          <div class="bg-card border border-border rounded-xl p-3 hover:border-accent transition cursor-pointer flex flex-col justify-between" onclick="openImageModal('assets/UC-5ead7e4a-dc9b-431e-93b6-bb669f346c42.jpg', 'Python Machine Learning')">
-            <div class="aspect-[4/3] rounded-lg overflow-hidden bg-black/40 mb-2 border border-border">
-              <img src="assets/UC-5ead7e4a-dc9b-431e-93b6-bb669f346c42.jpg" alt="Machine Learning" class="w-full h-full object-cover">
-            </div>
-            <div>
-              <div class="text-[10px] font-mono text-textMuted font-semibold">MACHINE LEARNING</div>
-              <h4 class="text-xs font-bold text-white mt-0.5 truncate">Python Machine Learning</h4>
-            </div>
-          </div>
-
-          <!-- Cert 5: Deep Learning -->
-          <div class="bg-card border border-border rounded-xl p-3 hover:border-accent transition cursor-pointer flex flex-col justify-between" onclick="openImageModal('assets/UC-ad69f673-6309-4095-a575-bd5ac1e99a9c.jpg', 'Deep Learning & NLP')">
-            <div class="aspect-[4/3] rounded-lg overflow-hidden bg-black/40 mb-2 border border-border">
-              <img src="assets/UC-ad69f673-6309-4095-a575-bd5ac1e99a9c.jpg" alt="Deep Learning" class="w-full h-full object-cover">
-            </div>
-            <div>
-              <div class="flex items-center justify-between text-[10px] font-mono text-textMuted font-semibold">
-                <span>DEEP LEARNING</span>
-                <span>11h</span>
-              </div>
-              <h4 class="text-xs font-bold text-white mt-0.5 truncate">Deep Learning & NLP</h4>
-            </div>
-          </div>
-
-          <!-- Cert 6: Data Science -->
-          <div class="bg-card border border-border rounded-xl p-3 hover:border-accent transition cursor-pointer flex flex-col justify-between" onclick="openImageModal('assets/UC-db76ff90-d7c4-46e9-a81a-3a76f2fd3fc4 (1).jpg', 'Python Data Science')">
-            <div class="aspect-[4/3] rounded-lg overflow-hidden bg-black/40 mb-2 border border-border">
-              <img src="assets/UC-db76ff90-d7c4-46e9-a81a-3a76f2fd3fc4 (1).jpg" alt="Data Science" class="w-full h-full object-cover">
-            </div>
-            <div>
-              <div class="text-[10px] font-mono text-textMuted font-semibold">DATA SCIENCE</div>
-              <h4 class="text-xs font-bold text-white mt-0.5 truncate">Python Data Science</h4>
-            </div>
-          </div>
-
-          <!-- Cert 7: Git & GitHub -->
-          <div class="bg-card border border-border rounded-xl p-3 hover:border-accent transition cursor-pointer flex flex-col justify-between" onclick="openImageModal('assets/UC-fa64b9ec-ddac-4bc6-8ca1-20630b5f5396.jpg', 'Git & GitHub Mastery')">
-            <div class="aspect-[4/3] rounded-lg overflow-hidden bg-black/40 mb-2 border border-border">
-              <img src="assets/UC-fa64b9ec-ddac-4bc6-8ca1-20630b5f5396.jpg" alt="Git & GitHub" class="w-full h-full object-cover">
-            </div>
-            <div>
-              <div class="text-[10px] font-mono text-textMuted font-semibold">VERSION CONTROL</div>
-              <h4 class="text-xs font-bold text-white mt-0.5 truncate">Git & GitHub Mastery</h4>
-            </div>
-          </div>
-
+        <div class="flex items-center gap-2.5">
+          <button onclick="switchTab('projects')" class="flex-1 py-2.5 rounded-xl bg-white text-deep font-semibold font-mono text-xs hover:bg-slate-200 transition flex items-center justify-center gap-2">
+            <span>View Projects</span> <i class="fa-solid fa-arrow-right"></i>
+          </button>
+          <a href="https://github.com/krayemlouey" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-surface border border-border text-slate-200 hover:border-slate-500 font-mono text-xs transition flex items-center gap-2">
+            <i class="fa-brands fa-github"></i> GitHub
+          </a>
         </div>
       </div>
 
+      <!-- Right Column: Education + Clear Industrial Internships -->
+      <div class="lg:col-span-7 flex flex-col justify-between gap-4">
+
+        <!-- Education Row (ENIM + IPEIN side-by-side) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- ENIM -->
+          <div class="pro-card rounded-2xl p-4 flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between text-[10px] font-mono text-textMuted">
+              <span class="uppercase tracking-wider">Engineering Cycle</span>
+              <span>2024 – 2026</span>
+            </div>
+            <div>
+              <h3 class="text-sm font-semibold text-white leading-snug">École Nationale d'Ingénieurs de Monastir (ENIM)</h3>
+              <p class="text-[11px] text-textMuted font-mono mt-0.5">National Engineering Degree • Embedded Systems</p>
+            </div>
+            <div class="bg-surface rounded-xl p-2.5 border border-border flex items-center justify-between gap-2">
+              <div class="bg-white px-2 py-1 rounded-lg">
+                <img src="assets/logo_enim.jpg" alt="ENIM Logo" class="h-8 w-auto object-contain">
+              </div>
+              <div class="flex items-center gap-2">
+                <div class="bg-white p-1 rounded-md">
+                  <img src="assets/logo_eurace.webp" alt="EUR-ACE / CTI" class="h-6 w-auto object-contain">
+                </div>
+                <span class="text-[10px] font-mono text-slate-200 font-medium leading-tight">CTI &amp; EUR-ACE®</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- IPEIN -->
+          <div class="pro-card rounded-2xl p-4 flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between text-[10px] font-mono text-textMuted">
+              <span class="uppercase tracking-wider">Preparatory Classes (CPGE)</span>
+              <span>2022 – 2024</span>
+            </div>
+            <div>
+              <h3 class="text-sm font-semibold text-white leading-snug">IPEIN Nabeul</h3>
+              <p class="text-[11px] text-textMuted font-mono mt-0.5">Filière Physique-Technologie (PT)</p>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Intensive two-year curriculum in mathematics, physics, and engineering sciences. Passed the National Engineering Competitive Exam (Concours National).
+            </p>
+          </div>
+        </div>
+
+        <!-- Industrial Experience / Internships (Clear & Complete) -->
+        <div class="pro-card rounded-2xl p-4 flex-1 flex flex-col justify-between gap-2.5">
+          <div class="flex items-center justify-between border-b border-border pb-2">
+            <h2 class="text-sm font-semibold text-white">Industrial Experience &amp; Internships</h2>
+            <span class="text-[11px] font-mono text-textMuted">3 Internships</span>
+          </div>
+
+          <div class="space-y-2.5">
+            <!-- Internship 1: EMKA MED 2026 -->
+            <div class="p-3 rounded-xl bg-surface border border-border space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-xs font-semibold text-white">Embedded &amp; Automotive Systems Intern — EMKA MED</h3>
+                <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-card text-slate-300 border border-border whitespace-nowrap">2026</span>
+              </div>
+              <p class="text-[11px] text-textMuted leading-relaxed">
+                Dual-core STM32H747I automotive instrument cluster (TouchGFX) synchronized via CAN bus with an NVIDIA Jetson Nano for AI driver monitoring.
+              </p>
+            </div>
+
+            <!-- Internship 2: EMKA MED 2025 (2 Months) -->
+            <div class="p-3 rounded-xl bg-surface border border-border space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-xs font-semibold text-white">PCB Defect Inspection &amp; Rust Backend — EMKA MED</h3>
+                <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-card text-slate-300 border border-border whitespace-nowrap">2025 • 2 Months</span>
+              </div>
+              <p class="text-[11px] text-textMuted leading-relaxed">
+                Automated optical inspection system for manufacturing defect classification. Integrates OpenCV image processing pipelines with a high-speed, memory-safe Rust backend and ESP32 camera triggers.
+              </p>
+            </div>
+
+            <!-- Internship 3: ELYOS DIGITAL -->
+            <div class="p-3 rounded-xl bg-surface border border-border space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-xs font-semibold text-white">FPGA Hardware Acceleration Intern — ELYOS DIGITAL</h3>
+                <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-card text-slate-300 border border-border whitespace-nowrap">FPGA • VHDL</span>
+              </div>
+              <p class="text-[11px] text-textMuted leading-relaxed">
+                Hardware design of dedicated computing cores for Deep Learning inference acceleration on FPGA using systolic matrix multipliers and pipelined DSP architectures.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
     </div>
 
-    <!-- ================= VIEW 2: PROJECTS & INTERNSHIPS (STRICT ORDER) ================= -->
-    <div id="view-projects" class="max-w-6xl mx-auto space-y-6 hidden">
-      
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-border">
-        <div>
-          <h2 class="text-2xl font-extrabold text-white">Engineering Projects & Internships</h2>
-          <p class="text-xs text-textMuted font-mono">Automotive electronic architectures, hardware acceleration, and embedded software</p>
+    <!-- ================= VIEW 2: PROJECTS (PAGINATED 2 PAGES, NO SCROLL, NO FILTERS/SUBTITLE) ================= -->
+    <div id="view-projects" class="max-w-6xl w-full mx-auto my-auto space-y-4 hidden">
+
+      <div class="flex items-center justify-between pb-3 border-b border-border">
+        <h2 class="text-xl font-bold text-white">Engineering Projects &amp; Internships</h2>
+
+        <!-- Pagination Controls (2 Pages) -->
+        <div class="flex items-center gap-2 font-mono text-xs">
+          <button onclick="showProjectPage(1)" id="proj-page-btn-1" class="page-btn active px-3.5 py-1.5 rounded-lg border border-border bg-card transition">
+            Page 1 (4)
+          </button>
+          <button onclick="showProjectPage(2)" id="proj-page-btn-2" class="page-btn px-3.5 py-1.5 rounded-lg border border-border bg-card text-textMuted hover:text-white transition">
+            Page 2 (3)
+          </button>
         </div>
-        <span class="text-xs font-mono text-accent">Click any card to play demonstration video</span>
       </div>
 
-      <!-- Projects Grid in Strict Specified Order -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        
-        <!-- 1. FOTA (Automotive Secure FOTA Gateway UN R156) -->
-        <div class="bg-card border border-border rounded-2xl overflow-hidden hover:border-accent transition flex flex-col justify-between group">
-          <div class="relative aspect-video bg-black cursor-pointer overflow-hidden" onclick="openVideoModal('videos/fota.mp4', 'Automotive Secure FOTA Gateway & Dual-Core Cockpit (UN R156)', 'https://github.com/krayemlouey/Automotive-Secure-FOTA-Gateway')">
-            <video class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition duration-300" muted preload="metadata">
-              <source src="videos/fota.mp4" type="video/mp4">
+      <!-- PROJECTS PAGE 1 (4 Projects in 1 clean row on desktop) -->
+      <div id="projects-page-1" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+        <!-- 1. Real-Time Voice Source Localization (STM32H747I-DISCO) -->
+        <div class="pro-card rounded-2xl overflow-hidden flex flex-col justify-between group">
+          <div class="relative aspect-video bg-black cursor-pointer overflow-hidden" onclick="openVideoModal('videos/voice_localization_stm32h747.mp4', 'Real-Time Voice &amp; Sound Source Localization (STM32H747I-DISCO)', 'https://github.com/krayemlouey')">
+            <video class="w-full h-full object-cover opacity-85 group-hover:opacity-100 group-hover:scale-105 transition duration-300" muted preload="metadata">
+              <source src="videos/voice_localization_stm32h747.mp4#t=0.5" type="video/mp4">
             </video>
-            <div class="absolute inset-0 bg-deep/40 flex items-center justify-center group-hover:bg-transparent transition">
-              <span class="w-11 h-11 rounded-full bg-accent text-deep flex items-center justify-center text-sm shadow-lg group-hover:scale-110 transition">
+            <div class="absolute inset-0 bg-deep/35 flex items-center justify-center group-hover:bg-transparent transition">
+              <span class="w-10 h-10 rounded-full bg-white text-deep flex items-center justify-center text-xs shadow-lg group-hover:scale-110 transition">
                 <i class="fa-solid fa-play ml-0.5"></i>
               </span>
             </div>
-            <span class="absolute top-2 left-2 px-2 py-0.5 rounded text-[10px] font-mono bg-emerald text-deep font-bold">1. FOTA UN R156</span>
+            <span class="absolute top-2 left-2 px-2 py-0.5 rounded text-[10px] font-mono bg-deep/90 text-white border border-border">STM32H747I-DISCO</span>
           </div>
-          <div class="p-4 space-y-3 flex-1 flex flex-col justify-between">
+          <div class="p-3.5 space-y-2.5 flex-1 flex flex-col justify-between">
             <div class="space-y-1.5">
-              <h3 class="text-sm font-bold text-white group-hover:text-accent transition">Automotive Secure FOTA Gateway</h3>
-              <p class="text-xs text-textMuted leading-relaxed">
-                Dual-bank live flash update system compliant with UNECE UN R156. Implemented on STM32H7 dual-core with CAN communication, SHA-256 integrity validation, and automatic rollback protection.
+              <h3 class="text-sm font-semibold text-white group-hover:text-accentSoft transition">Real-Time Voice Localization</h3>
+              <p class="text-[11px] text-textMuted leading-relaxed">
+                Multi-microphone acoustic localization on STM32H747I-DISCO using TDOA audio DSP and real-time 2D radar plotting on the onboard LCD.
               </p>
+              <div class="flex flex-wrap gap-1 font-mono text-[10px]">
+                <span class="px-1.5 py-0.5 rounded bg-surface border border-border text-slate-300">STM32H7</span>
+                <span class="px-1.5 py-0.5 rounded bg-surface border border-border text-slate-300">TDOA DSP</span>
+              </div>
             </div>
-            <div class="pt-3 border-t border-border flex items-center justify-between text-xs font-mono">
-              <button onclick="openVideoModal('videos/fota.mp4', 'Automotive Secure FOTA Gateway', 'https://github.com/krayemlouey/Automotive-Secure-FOTA-Gateway')" class="text-accent hover:underline flex items-center gap-1 font-semibold">
+            <div class="pt-2.5 border-t border-border flex items-center justify-between text-[11px] font-mono">
+              <button onclick="openVideoModal('videos/voice_localization_stm32h747.mp4', 'Real-Time Voice Source Localization (STM32H747I-DISCO)', 'https://github.com/krayemlouey')" class="text-accentSoft hover:underline flex items-center gap-1 font-medium">
+                <i class="fa-solid fa-play-circle"></i> Watch Demo
+              </button>
+              <span class="text-textMuted text-[10px]">NEW</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Automotive Secure FOTA Gateway -->
+        <div class="pro-card rounded-2xl overflow-hidden flex flex-col justify-between group">
+          <div class="relative aspect-video bg-black cursor-pointer overflow-hidden" onclick="openVideoModal('videos/fota.mp4', 'Automotive Secure FOTA Gateway &amp; Dual-Core Cockpit (UN R156)', 'https://github.com/krayemlouey/Automotive-Secure-FOTA-Gateway')">
+            <video class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition duration-300" muted preload="metadata">
+              <source src="videos/fota.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="absolute inset-0 bg-deep/40 flex items-center justify-center group-hover:bg-transparent transition">
+              <span class="w-10 h-10 rounded-full bg-white text-deep flex items-center justify-center text-xs shadow-lg group-hover:scale-110 transition">
+                <i class="fa-solid fa-play ml-0.5"></i>
+              </span>
+            </div>
+            <span class="absolute top-2 left-2 px-2 py-0.5 rounded text-[10px] font-mono bg-deep/90 text-slate-200 border border-border">FOTA UN R156</span>
+          </div>
+          <div class="p-3.5 space-y-2.5 flex-1 flex flex-col justify-between">
+            <div class="space-y-1.5">
+              <h3 class="text-sm font-semibold text-white group-hover:text-accentSoft transition">Automotive Secure FOTA</h3>
+              <p class="text-[11px] text-textMuted leading-relaxed">
+                Dual-bank live flash update compliant with UNECE UN R156 on STM32H7 dual-core with CAN bus, SHA-256 verification, and rollback.
+              </p>
+              <div class="flex flex-wrap gap-1 font-mono text-[10px]">
+                <span class="px-1.5 py-0.5 rounded bg-surface border border-border text-slate-300">Dual-Bank</span>
+                <span class="px-1.5 py-0.5 rounded bg-surface border border-border text-slate-300">SHA-256</span>
+              </div>
+            </div>
+            <div class="pt-2.5 border-t border-border flex items-center justify-between text-[11px] font-mono">
+              <button onclick="openVideoModal('videos/fota.mp4', 'Automotive Secure FOTA Gateway', 'https://github.com/krayemlouey/Automotive-Secure-FOTA-Gateway')" class="text-accentSoft hover:underline flex items-center gap-1 font-medium">
                 <i class="fa-solid fa-play-circle"></i> Watch Video
               </button>
-              <a href="https://github.com/krayemlouey/Automotive-Secure-FOTA-Gateway" target="_blank" class="text-textMuted hover:text-white flex items-center gap-1">
+              <a href="https://github.com/krayemlouey/Automotive-Secure-FOTA-Gateway" target="_blank" rel="noopener noreferrer" class="text-textMuted hover:text-white flex items-center gap-1">
                 <i class="fa-brands fa-github"></i> Code
               </a>
             </div>
           </div>
         </div>
 
-        <!-- 2. NVIDIA (Dual-Core Dashboard & NVIDIA Jetson Nano - EMKA MED) -->
-        <div class="bg-card border border-border rounded-2xl overflow-hidden hover:border-accent transition flex flex-col justify-between group">
+        <!-- 3. Dual-Core Dashboard & NVIDIA Jetson -->
+        <div class="pro-card rounded-2xl overflow-hidden flex flex-col justify-between group">
           <div class="relative aspect-video bg-black cursor-pointer overflow-hidden" onclick="openVideoModal('videos/dualcore+invidia.mp4', 'Dual-Core STM32H7 + NVIDIA Jetson Nano Dashboard (EMKA MED)', 'https://github.com/krayemlouey/dual-core-automotive-dashboard-stm32-_Part_II')">
             <video class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition duration-300" muted preload="metadata">
-              <source src="videos/dualcore+invidia.mp4" type="video/mp4">
+              <source src="videos/dualcore+invidia.mp4#t=0.5" type="video/mp4">
             </video>
             <div class="absolute inset-0 bg-deep/40 flex items-center justify-center group-hover:bg-transparent transition">
-              <span class="w-11 h-11 rounded-full bg-accent text-deep flex items-center justify-center text-sm shadow-lg group-hover:scale-110 transition">
+              <span class="w-10 h-10 rounded-full bg-white text-deep flex items-center justify-center text-xs shadow-lg group-hover:scale-110 transition">
                 <i class="fa-solid fa-play ml-0.5"></i>
               </span>
             </div>
-            <span class="absolute top-2 left-2 px-2 py-0.5 rounded text-[10px] font-mono bg-accent text-deep font-bold">2. NVIDIA + DUAL-CORE</span>
+            <span class="absolute top-2 left-2 px-2 py-0.5 rounded text-[10px] font-mono bg-deep/90 text-slate-200 border border-border">EMKA MED • 2026</span>
           </div>
-          <div class="p-4 space-y-3 flex-1 flex flex-col justify-between">
+          <div class="p-3.5 space-y-2.5 flex-1 flex flex-col justify-between">
             <div class="space-y-1.5">
-              <div class="flex items-center justify-between text-[10px] font-mono text-accent">
-                <span>EMKA MED • 2026 INTERNSHIP</span>
-                <span>Part II</span>
-              </div>
-              <h3 class="text-sm font-bold text-white group-hover:text-accent transition">Dual-Core Dashboard & NVIDIA Jetson</h3>
-              <p class="text-xs text-textMuted leading-relaxed">
-                Automotive instrument cluster engineered on STM32H747I (Cortex-M7 & Cortex-M4) with TouchGFX UI rendering. Synchronized via CAN bus with an NVIDIA Jetson Nano for AI driver monitoring.
+              <h3 class="text-sm font-semibold text-white group-hover:text-accentSoft transition">Dual-Core &amp; NVIDIA Jetson</h3>
+              <p class="text-[11px] text-textMuted leading-relaxed">
+                STM32H747I instrument cluster (TouchGFX) synchronized over CAN bus with an NVIDIA Jetson Nano for AI driver monitoring.
               </p>
+              <div class="flex flex-wrap gap-1 font-mono text-[10px]">
+                <span class="px-1.5 py-0.5 rounded bg-surface border border-border text-slate-300">TouchGFX</span>
+                <span class="px-1.5 py-0.5 rounded bg-surface border border-border text-slate-300">Jetson Nano</span>
+              </div>
             </div>
-            <div class="pt-3 border-t border-border flex items-center justify-between text-xs font-mono">
-              <button onclick="openVideoModal('videos/dualcore+invidia.mp4', 'Dual-Core STM32H7 + NVIDIA Jetson Nano Dashboard', 'https://github.com/krayemlouey/dual-core-automotive-dashboard-stm32-_Part_II')" class="text-accent hover:underline flex items-center gap-1 font-semibold">
+            <div class="pt-2.5 border-t border-border flex items-center justify-between text-[11px] font-mono">
+              <button onclick="openVideoModal('videos/dualcore+invidia.mp4', 'Dual-Core STM32H7 + NVIDIA Jetson Nano Dashboard', 'https://github.com/krayemlouey/dual-core-automotive-dashboard-stm32-_Part_II')" class="text-accentSoft hover:underline flex items-center gap-1 font-medium">
                 <i class="fa-solid fa-play-circle"></i> Watch Video
               </button>
-              <a href="https://github.com/krayemlouey/dual-core-automotive-dashboard-stm32-_Part_II" target="_blank" class="text-textMuted hover:text-white flex items-center gap-1">
+              <a href="https://github.com/krayemlouey/dual-core-automotive-dashboard-stm32-_Part_II" target="_blank" rel="noopener noreferrer" class="text-textMuted hover:text-white flex items-center gap-1">
                 <i class="fa-brands fa-github"></i> Code
               </a>
             </div>
           </div>
         </div>
 
-        <!-- 3. FPGA (Hardware Deep Learning Acceleration - ELYOS DIGITAL) -->
-        <div class="bg-card border border-border rounded-2xl overflow-hidden hover:border-accent transition flex flex-col justify-between group">
+        <!-- 4. FPGA Deep Learning Acceleration -->
+        <div class="pro-card rounded-2xl overflow-hidden flex flex-col justify-between group">
           <div class="relative aspect-video bg-black cursor-pointer overflow-hidden" onclick="openVideoModal('videos/fpga.mp4', 'Deep Learning Hardware Acceleration on FPGA (ELYOS DIGITAL)', 'https://github.com/krayemlouey/deep-learning-acceleration-on-FPGA')">
             <video class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition duration-300" muted preload="metadata">
-              <source src="videos/fpga.mp4" type="video/mp4">
+              <source src="videos/fpga.mp4#t=0.5" type="video/mp4">
             </video>
             <div class="absolute inset-0 bg-deep/40 flex items-center justify-center group-hover:bg-transparent transition">
-              <span class="w-11 h-11 rounded-full bg-accent text-deep flex items-center justify-center text-sm shadow-lg group-hover:scale-110 transition">
+              <span class="w-10 h-10 rounded-full bg-white text-deep flex items-center justify-center text-xs shadow-lg group-hover:scale-110 transition">
                 <i class="fa-solid fa-play ml-0.5"></i>
               </span>
             </div>
-            <span class="absolute top-2 left-2 px-2 py-0.5 rounded text-[10px] font-mono bg-purple-400 text-deep font-bold">3. FPGA ACCELERATOR</span>
+            <span class="absolute top-2 left-2 px-2 py-0.5 rounded text-[10px] font-mono bg-deep/90 text-slate-200 border border-border">ELYOS DIGITAL</span>
           </div>
-          <div class="p-4 space-y-3 flex-1 flex flex-col justify-between">
+          <div class="p-3.5 space-y-2.5 flex-1 flex flex-col justify-between">
             <div class="space-y-1.5">
-              <div class="flex items-center justify-between text-[10px] font-mono text-purple-400">
-                <span>ELYOS DIGITAL • INTERNSHIP</span>
-                <span>VHDL / Verilog</span>
+              <h3 class="text-sm font-semibold text-white group-hover:text-accentSoft transition">FPGA Deep Learning</h3>
+              <p class="text-[11px] text-textMuted leading-relaxed">
+                Hardware compute cores for Deep Learning inference on FPGA with systolic matrix multipliers and pipelined DSP in VHDL/Verilog.
+              </p>
+              <div class="flex flex-wrap gap-1 font-mono text-[10px]">
+                <span class="px-1.5 py-0.5 rounded bg-surface border border-border text-slate-300">VHDL / Verilog</span>
+                <span class="px-1.5 py-0.5 rounded bg-surface border border-border text-slate-300">FPGA</span>
               </div>
-              <h3 class="text-sm font-bold text-white group-hover:text-accent transition">FPGA Deep Learning Acceleration</h3>
-              <p class="text-xs text-textMuted leading-relaxed">
-                Hardware design of dedicated computing cores for Deep Learning inference acceleration on FPGA. Designed systolic matrix multipliers and pipelined DSP architectures in VHDL/Verilog.
-              </p>
             </div>
-            <div class="pt-3 border-t border-border flex items-center justify-between text-xs font-mono">
-              <button onclick="openVideoModal('videos/fpga.mp4', 'Deep Learning Hardware Acceleration on FPGA', 'https://github.com/krayemlouey/deep-learning-acceleration-on-FPGA')" class="text-accent hover:underline flex items-center gap-1 font-semibold">
+            <div class="pt-2.5 border-t border-border flex items-center justify-between text-[11px] font-mono">
+              <button onclick="openVideoModal('videos/fpga.mp4', 'Deep Learning Hardware Acceleration on FPGA', 'https://github.com/krayemlouey/deep-learning-acceleration-on-FPGA')" class="text-accentSoft hover:underline flex items-center gap-1 font-medium">
                 <i class="fa-solid fa-play-circle"></i> Watch Video
               </button>
-              <a href="https://github.com/krayemlouey/deep-learning-acceleration-on-FPGA" target="_blank" class="text-textMuted hover:text-white flex items-center gap-1">
+              <a href="https://github.com/krayemlouey/deep-learning-acceleration-on-FPGA" target="_blank" rel="noopener noreferrer" class="text-textMuted hover:text-white flex items-center gap-1">
                 <i class="fa-brands fa-github"></i> Code
               </a>
             </div>
           </div>
         </div>
 
-        <!-- 4. CAN (Dual-Core CAN Gateway & TinyML IDS) -->
-        <div class="bg-card border border-border rounded-2xl overflow-hidden hover:border-accent transition flex flex-col justify-between group">
-          <div class="relative aspect-video bg-black cursor-pointer overflow-hidden" onclick="openVideoModal('videos/can.mp4', 'Dual-Core Security Gateway & Real-Time TinyML CAN-IDS', 'https://github.com/krayemlouey/Dual-Core_Automotive_Security_Gateway__Real-Time_TinyML_CAN-IDS')">
-            <video class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition duration-300" muted preload="metadata">
-              <source src="videos/can.mp4" type="video/mp4">
-            </video>
-            <div class="absolute inset-0 bg-deep/40 flex items-center justify-center group-hover:bg-transparent transition">
-              <span class="w-11 h-11 rounded-full bg-accent text-deep flex items-center justify-center text-sm shadow-lg group-hover:scale-110 transition">
-                <i class="fa-solid fa-play ml-0.5"></i>
-              </span>
-            </div>
-            <span class="absolute top-2 left-2 px-2 py-0.5 rounded text-[10px] font-mono bg-rose-500 text-white font-bold">4. CAN BUS + TINYML</span>
-          </div>
-          <div class="p-4 space-y-3 flex-1 flex flex-col justify-between">
-            <div class="space-y-1.5">
-              <h3 class="text-sm font-bold text-white group-hover:text-accent transition">CAN Gateway & TinyML IDS</h3>
-              <p class="text-xs text-textMuted leading-relaxed">
-                Real-time automotive CAN intrusion detection system running quantized neural network models on ARM Cortex-M4. Detects DoS, spoofing, and fuzzing attacks with zero latency impact on vehicle telemetry.
-              </p>
-            </div>
-            <div class="pt-3 border-t border-border flex items-center justify-between text-xs font-mono">
-              <button onclick="openVideoModal('videos/can.mp4', 'Dual-Core CAN Security Gateway & TinyML IDS', 'https://github.com/krayemlouey/Dual-Core_Automotive_Security_Gateway__Real-Time_TinyML_CAN-IDS')" class="text-accent hover:underline flex items-center gap-1 font-semibold">
-                <i class="fa-solid fa-play-circle"></i> Watch Video
-              </button>
-              <a href="https://github.com/krayemlouey/Dual-Core_Automotive_Security_Gateway__Real-Time_TinyML_CAN-IDS" target="_blank" class="text-textMuted hover:text-white flex items-center gap-1">
-                <i class="fa-brands fa-github"></i> Code
-              </a>
-            </div>
-          </div>
-        </div>
+      </div>
 
-        <!-- 5. Computer Vision (PCB Defect Detection & Rust - EMKA MED) -->
-        <div class="bg-card border border-border rounded-2xl overflow-hidden hover:border-accent transition flex flex-col justify-between group">
-          <div class="relative aspect-video bg-black cursor-pointer overflow-hidden" onclick="openVideoModal('videos/computervisionfor pcbdtection with rust backend .mp4', 'Industrial PCB Defect Detection & Rust Backend (EMKA MED)', 'https://github.com/krayemlouey/computer-vision-for-PCB-defect-detection')">
+      <!-- PROJECTS PAGE 2 (3 Projects in 1 clean row on desktop) -->
+      <div id="projects-page-2" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 hidden">
+
+        <!-- 5. CAN Gateway & TinyML IDS -->
+        <div class="pro-card rounded-2xl overflow-hidden flex flex-col justify-between group">
+          <div class="relative aspect-video bg-black cursor-pointer overflow-hidden" onclick="openVideoModal('videos/can.mp4', 'Dual-Core Security Gateway &amp; Real-Time TinyML CAN-IDS', 'https://github.com/krayemlouey/Dual-Core_Automotive_Security_Gateway__Real-Time_TinyML_CAN-IDS')">
             <video class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition duration-300" muted preload="metadata">
-              <source src="videos/computervisionfor pcbdtection with rust backend .mp4" type="video/mp4">
+              <source src="videos/can.mp4#t=0.5" type="video/mp4">
             </video>
             <div class="absolute inset-0 bg-deep/40 flex items-center justify-center group-hover:bg-transparent transition">
-              <span class="w-11 h-11 rounded-full bg-accent text-deep flex items-center justify-center text-sm shadow-lg group-hover:scale-110 transition">
+              <span class="w-11 h-11 rounded-full bg-white text-deep flex items-center justify-center text-sm shadow-lg group-hover:scale-110 transition">
                 <i class="fa-solid fa-play ml-0.5"></i>
               </span>
             </div>
-            <span class="absolute top-2 left-2 px-2 py-0.5 rounded text-[10px] font-mono bg-emerald text-deep font-bold">5. VISION & RUST</span>
+            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded text-[10px] font-mono bg-deep/90 text-slate-200 border border-border">CAN BUS + TINYML</span>
           </div>
           <div class="p-4 space-y-3 flex-1 flex flex-col justify-between">
             <div class="space-y-1.5">
-              <div class="flex items-center justify-between text-[10px] font-mono text-emerald">
-                <span>EMKA MED • INTERNSHIP</span>
-                <span>OpenCV & Rust</span>
+              <h3 class="text-sm font-semibold text-white group-hover:text-accentSoft transition">CAN Gateway &amp; TinyML IDS</h3>
+              <p class="text-xs text-textMuted leading-relaxed">
+                Real-time automotive CAN intrusion detection system running quantized neural networks on ARM Cortex-M4 to detect DoS, spoofing, and fuzzing attacks.
+              </p>
+              <div class="flex flex-wrap gap-1 pt-1 font-mono text-[10px]">
+                <span class="px-2 py-0.5 rounded bg-surface border border-border text-slate-300">TinyML</span>
+                <span class="px-2 py-0.5 rounded bg-surface border border-border text-slate-300">Cortex-M4</span>
               </div>
-              <h3 class="text-sm font-bold text-white group-hover:text-accent transition">PCB Defect Inspection & Rust Backend</h3>
-              <p class="text-xs text-textMuted leading-relaxed">
-                Automated optical inspection system for manufacturing defect classification. Integrates OpenCV image processing pipelines with high-speed, memory-safe Rust backend and ESP32 camera triggers.
-              </p>
             </div>
             <div class="pt-3 border-t border-border flex items-center justify-between text-xs font-mono">
-              <button onclick="openVideoModal('videos/computervisionfor pcbdtection with rust backend .mp4', 'Industrial PCB Defect Detection & Rust Backend', 'https://github.com/krayemlouey/computer-vision-for-PCB-defect-detection')" class="text-accent hover:underline flex items-center gap-1 font-semibold">
+              <button onclick="openVideoModal('videos/can.mp4', 'Dual-Core CAN Security Gateway &amp; TinyML IDS', 'https://github.com/krayemlouey/Dual-Core_Automotive_Security_Gateway__Real-Time_TinyML_CAN-IDS')" class="text-accentSoft hover:underline flex items-center gap-1.5 font-medium">
                 <i class="fa-solid fa-play-circle"></i> Watch Video
               </button>
-              <a href="https://github.com/krayemlouey/computer-vision-for-PCB-defect-detection" target="_blank" class="text-textMuted hover:text-white flex items-center gap-1">
+              <a href="https://github.com/krayemlouey/Dual-Core_Automotive_Security_Gateway__Real-Time_TinyML_CAN-IDS" target="_blank" rel="noopener noreferrer" class="text-textMuted hover:text-white flex items-center gap-1">
                 <i class="fa-brands fa-github"></i> Code
               </a>
             </div>
           </div>
         </div>
 
-        <!-- 6. Local RAG Assistant (LLaMA 3.2 + FAISS) -->
-        <div class="bg-card border border-border rounded-2xl overflow-hidden hover:border-accent transition flex flex-col justify-between group">
+        <!-- 6. PCB Defect Inspection & Rust Backend (EMKA MED 2025 - 2 Months) -->
+        <div class="pro-card rounded-2xl overflow-hidden flex flex-col justify-between group">
+          <div class="relative aspect-video bg-black cursor-pointer overflow-hidden" onclick="openVideoModal('videos/computervisionfor pcbdtection with rust backend .mp4', 'Industrial PCB Defect Detection &amp; Rust Backend (EMKA MED 2025)', 'https://github.com/krayemlouey/computer-vision-for-PCB-defect-detection')">
+            <video class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition duration-300" muted preload="metadata">
+              <source src="videos/computervisionfor pcbdtection with rust backend .mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="absolute inset-0 bg-deep/40 flex items-center justify-center group-hover:bg-transparent transition">
+              <span class="w-11 h-11 rounded-full bg-white text-deep flex items-center justify-center text-sm shadow-lg group-hover:scale-110 transition">
+                <i class="fa-solid fa-play ml-0.5"></i>
+              </span>
+            </div>
+            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded text-[10px] font-mono bg-deep/90 text-slate-200 border border-border">EMKA MED • 2025 (2M)</span>
+          </div>
+          <div class="p-4 space-y-3 flex-1 flex flex-col justify-between">
+            <div class="space-y-1.5">
+              <h3 class="text-sm font-semibold text-white group-hover:text-accentSoft transition">PCB Defect Inspection &amp; Rust Backend</h3>
+              <p class="text-xs text-textMuted leading-relaxed">
+                Automated optical inspection system for manufacturing defect classification. Integrates OpenCV image processing pipelines with a high-speed, memory-safe Rust backend and ESP32 camera triggers.
+              </p>
+              <div class="flex flex-wrap gap-1 pt-1 font-mono text-[10px]">
+                <span class="px-2 py-0.5 rounded bg-surface border border-border text-slate-300">OpenCV</span>
+                <span class="px-2 py-0.5 rounded bg-surface border border-border text-slate-300">Rust</span>
+                <span class="px-2 py-0.5 rounded bg-surface border border-border text-slate-300">ESP32</span>
+              </div>
+            </div>
+            <div class="pt-3 border-t border-border flex items-center justify-between text-xs font-mono">
+              <button onclick="openVideoModal('videos/computervisionfor pcbdtection with rust backend .mp4', 'Industrial PCB Defect Detection &amp; Rust Backend', 'https://github.com/krayemlouey/computer-vision-for-PCB-defect-detection')" class="text-accentSoft hover:underline flex items-center gap-1.5 font-medium">
+                <i class="fa-solid fa-play-circle"></i> Watch Video
+              </button>
+              <a href="https://github.com/krayemlouey/computer-vision-for-PCB-defect-detection" target="_blank" rel="noopener noreferrer" class="text-textMuted hover:text-white flex items-center gap-1">
+                <i class="fa-brands fa-github"></i> Code
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. Local RAG Assistant (LLaMA 3.2 + FAISS) -->
+        <div class="pro-card rounded-2xl overflow-hidden flex flex-col justify-between group">
           <div class="relative aspect-video bg-black cursor-pointer overflow-hidden" onclick="openRagModal()">
             <img src="assets/rag_demo1.jpg" alt="RAG Demo" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
             <div class="absolute inset-0 bg-deep/40 flex items-center justify-center group-hover:bg-transparent transition">
-              <span class="px-3 py-1 rounded-full bg-accent text-deep text-xs font-mono font-bold flex items-center gap-1.5 shadow-lg">
+              <span class="px-3 py-1 rounded-full bg-white text-deep text-xs font-mono font-semibold flex items-center gap-1.5 shadow-lg">
                 <i class="fa-solid fa-images"></i> 3 Screen Captures
               </span>
             </div>
-            <span class="absolute top-2 left-2 px-2 py-0.5 rounded text-[10px] font-mono bg-accent text-deep font-bold">RAG & AI</span>
+            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded text-[10px] font-mono bg-deep/90 text-slate-200 border border-border">RAG &amp; AI</span>
           </div>
           <div class="p-4 space-y-3 flex-1 flex flex-col justify-between">
             <div class="space-y-1.5">
-              <h3 class="text-sm font-bold text-white group-hover:text-accent transition">Local RAG Assistant (LLaMA + FAISS)</h3>
+              <h3 class="text-sm font-semibold text-white group-hover:text-accentSoft transition">Local RAG Assistant (LLaMA + FAISS)</h3>
               <p class="text-xs text-textMuted leading-relaxed">
-                Offline AI assistant querying electronic components database PDF with local vector retrieval and LLaMA 3.2 language model.
+                Offline AI assistant querying an electronic components database PDF with local vector retrieval and LLaMA 3.2 language model.
               </p>
+              <div class="flex flex-wrap gap-1 pt-1 font-mono text-[10px]">
+                <span class="px-2 py-0.5 rounded bg-surface border border-border text-slate-300">LLaMA 3.2</span>
+                <span class="px-2 py-0.5 rounded bg-surface border border-border text-slate-300">FAISS</span>
+              </div>
             </div>
             <div class="pt-3 border-t border-border flex items-center justify-between text-xs font-mono">
-              <button onclick="openRagModal()" class="text-accent hover:underline font-semibold">
-                View Terminal Q&A
+              <button onclick="openRagModal()" class="text-accentSoft hover:underline font-medium">
+                View Terminal Q&amp;A
               </button>
-              <span class="text-textMuted font-mono">Python FAISS</span>
+              <span class="text-textMuted font-mono">Offline LLM</span>
             </div>
           </div>
         </div>
 
       </div>
+    </div>
+
+    <!-- ================= VIEW 3: CERTIFICATIONS & LANGUES (SEPARATE PAGE, NO SCROLL) ================= -->
+    <div id="view-certifications" class="max-w-6xl w-full mx-auto my-auto space-y-4 hidden">
+
+      <div class="flex items-center justify-between pb-2 border-b border-border">
+        <h2 class="text-xl font-bold text-white">Verified Certifications &amp; Languages</h2>
+        <span class="text-xs font-mono text-textMuted">Click any certificate to enlarge</span>
+      </div>
+
+      <!-- 7 Certifications in compact 4-column grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+
+        <!-- Cert 1: Linux -->
+        <div class="pro-card rounded-xl p-2.5 cursor-pointer flex flex-col justify-between" onclick="openImageModal('assets/certif_linux.jpg', 'Linux Administration & Shell Scripting')">
+          <div class="aspect-[16/10] rounded-lg overflow-hidden bg-black/40 mb-1.5 border border-border">
+            <img src="assets/certif_linux.jpg" alt="Linux Certificate" class="w-full h-full object-cover">
+          </div>
+          <div>
+            <div class="flex items-center justify-between text-[10px] font-mono text-textMuted">
+              <span>LINUX / SYSADMIN</span>
+              <a href="assets/certif_linux.pdf" download onclick="event.stopPropagation()" class="text-textMuted hover:text-white" title="Download PDF"><i class="fa-solid fa-download"></i></a>
+            </div>
+            <h4 class="text-xs font-semibold text-white truncate">Linux Administration</h4>
+          </div>
+        </div>
+
+        <!-- Cert 2: Altium -->
+        <div class="pro-card rounded-xl p-2.5 cursor-pointer flex flex-col justify-between" onclick="openImageModal('assets/certif_altium.png', 'Altium Designer & LTspice (23h)')">
+          <div class="aspect-[16/10] rounded-lg overflow-hidden bg-black/40 mb-1.5 border border-border">
+            <img src="assets/certif_altium.png" alt="Altium Certificate" class="w-full h-full object-cover">
+          </div>
+          <div>
+            <div class="flex items-center justify-between text-[10px] font-mono text-textMuted">
+              <span>PCB DESIGN</span>
+              <span>23h</span>
+            </div>
+            <h4 class="text-xs font-semibold text-white truncate">Altium &amp; LTspice</h4>
+          </div>
+        </div>
+
+        <!-- Cert 3: GitHub Actions -->
+        <div class="pro-card rounded-xl p-2.5 cursor-pointer flex flex-col justify-between" onclick="openImageModal('assets/UC-25952080-2b6b-4555-94b2-e032ccf4b4f7.jpg', 'GitHub Actions: CI/CD Pipelines')">
+          <div class="aspect-[16/10] rounded-lg overflow-hidden bg-black/40 mb-1.5 border border-border">
+            <img src="assets/UC-25952080-2b6b-4555-94b2-e032ccf4b4f7.jpg" alt="GitHub Actions" class="w-full h-full object-cover">
+          </div>
+          <div>
+            <div class="text-[10px] font-mono text-textMuted">CI/CD DEVOPS</div>
+            <h4 class="text-xs font-semibold text-white truncate">GitHub Actions CI/CD</h4>
+          </div>
+        </div>
+
+        <!-- Cert 4: Machine Learning -->
+        <div class="pro-card rounded-xl p-2.5 cursor-pointer flex flex-col justify-between" onclick="openImageModal('assets/UC-5ead7e4a-dc9b-431e-93b6-bb669f346c42.jpg', 'Python Machine Learning')">
+          <div class="aspect-[16/10] rounded-lg overflow-hidden bg-black/40 mb-1.5 border border-border">
+            <img src="assets/UC-5ead7e4a-dc9b-431e-93b6-bb669f346c42.jpg" alt="Machine Learning" class="w-full h-full object-cover">
+          </div>
+          <div>
+            <div class="text-[10px] font-mono text-textMuted">MACHINE LEARNING</div>
+            <h4 class="text-xs font-semibold text-white truncate">Python Machine Learning</h4>
+          </div>
+        </div>
+
+        <!-- Cert 5: Deep Learning -->
+        <div class="pro-card rounded-xl p-2.5 cursor-pointer flex flex-col justify-between" onclick="openImageModal('assets/UC-ad69f673-6309-4095-a575-bd5ac1e99a9c.jpg', 'Deep Learning & NLP')">
+          <div class="aspect-[16/10] rounded-lg overflow-hidden bg-black/40 mb-1.5 border border-border">
+            <img src="assets/UC-ad69f673-6309-4095-a575-bd5ac1e99a9c.jpg" alt="Deep Learning" class="w-full h-full object-cover">
+          </div>
+          <div>
+            <div class="flex items-center justify-between text-[10px] font-mono text-textMuted">
+              <span>DEEP LEARNING</span>
+              <span>11h</span>
+            </div>
+            <h4 class="text-xs font-semibold text-white truncate">Deep Learning &amp; NLP</h4>
+          </div>
+        </div>
+
+        <!-- Cert 6: Data Science -->
+        <div class="pro-card rounded-xl p-2.5 cursor-pointer flex flex-col justify-between" onclick="openImageModal('assets/UC-db76ff90-d7c4-46e9-a81a-3a76f2fd3fc4 (1).jpg', 'Python Data Science')">
+          <div class="aspect-[16/10] rounded-lg overflow-hidden bg-black/40 mb-1.5 border border-border">
+            <img src="assets/UC-db76ff90-d7c4-46e9-a81a-3a76f2fd3fc4 (1).jpg" alt="Data Science" class="w-full h-full object-cover">
+          </div>
+          <div>
+            <div class="text-[10px] font-mono text-textMuted">DATA SCIENCE</div>
+            <h4 class="text-xs font-semibold text-white truncate">Python Data Science</h4>
+          </div>
+        </div>
+
+        <!-- Cert 7: Git & GitHub -->
+        <div class="pro-card rounded-xl p-2.5 cursor-pointer flex flex-col justify-between" onclick="openImageModal('assets/UC-fa64b9ec-ddac-4bc6-8ca1-20630b5f5396.jpg', 'Git & GitHub Mastery')">
+          <div class="aspect-[16/10] rounded-lg overflow-hidden bg-black/40 mb-1.5 border border-border">
+            <img src="assets/UC-fa64b9ec-ddac-4bc6-8ca1-20630b5f5396.jpg" alt="Git & GitHub" class="w-full h-full object-cover">
+          </div>
+          <div>
+            <div class="text-[10px] font-mono text-textMuted">VERSION CONTROL</div>
+            <h4 class="text-xs font-semibold text-white truncate">Git &amp; GitHub Mastery</h4>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Languages Section -->
+      <div class="pro-card rounded-2xl p-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <h3 class="text-sm font-semibold text-white flex items-center gap-2">
+            <i class="fa-solid fa-language text-textMuted"></i> Langues
+          </h3>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 flex-1 max-w-3xl font-mono text-xs">
+            <div class="px-3 py-2 rounded-xl bg-surface border border-border flex items-center justify-between gap-2">
+              <span class="text-white font-semibold">Arabe</span>
+              <span class="text-[11px] text-textMuted">Langue maternelle</span>
+            </div>
+            <div class="px-3 py-2 rounded-xl bg-surface border border-border flex items-center justify-between gap-2">
+              <span class="text-white font-semibold">Français</span>
+              <span class="text-[11px] text-textMuted">Courant</span>
+            </div>
+            <div class="px-3 py-2 rounded-xl bg-surface border border-border flex items-center justify-between gap-2">
+              <span class="text-white font-semibold">Anglais</span>
+              <span class="text-[11px] text-textMuted">Courant</span>
+            </div>
+            <div class="px-3 py-2 rounded-xl bg-surface border border-border flex items-center justify-between gap-2">
+              <span class="text-white font-semibold">Allemand</span>
+              <span class="text-[11px] text-textMuted">Élémentaire</span>
+            </div>
+          </div>
+        </div>
+      </div>
 
     </div>
+
+    <!-- COMPACT FOOTER -->
+    <footer class="max-w-6xl w-full mx-auto pt-3 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] font-mono text-textMuted flex-shrink-0">
+      <span>Louey Krayem • Embedded Systems Engineer (ENIM)</span>
+      <div class="flex items-center gap-4">
+        <a href="mailto:loueykrayem@gmail.com" class="hover:text-white transition">loueykrayem@gmail.com</a>
+        <a href="tel:+21693009355" class="hover:text-white transition">+216 93 009 355</a>
+        <a href="https://github.com/krayemlouey" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">GitHub</a>
+      </div>
+    </footer>
 
   </main>
 
   <!-- ================= VIDEO MODAL (FULL SCREEN CAPABLE) ================= -->
   <div id="videoModal" class="modal-overlay" onclick="closeVideoModal()">
-    <div class="relative w-[96vw] max-w-5xl h-[88vh] bg-card border border-accent/40 rounded-2xl overflow-hidden shadow-2xl flex flex-col p-4" onclick="event.stopPropagation()">
-      
-      <!-- Modal Header -->
+    <div class="relative w-[96vw] max-w-5xl h-[88vh] bg-card border border-border rounded-2xl overflow-hidden shadow-2xl flex flex-col p-4" onclick="event.stopPropagation()">
+
       <div class="flex items-center justify-between pb-3 mb-2 border-b border-border flex-shrink-0">
-        <div class="flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-emerald"></span>
-          <h4 id="videoModalTitle" class="text-sm font-bold text-white font-mono truncate max-w-md">Video Demonstration</h4>
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 flex-shrink-0"></span>
+          <h4 id="videoModalTitle" class="text-sm font-semibold text-white font-mono truncate">Video Demonstration</h4>
         </div>
-        <div class="flex items-center gap-2">
-          <button onclick="requestPlayerFullscreen()" class="px-3 py-1.5 bg-accent/20 hover:bg-accent text-accent hover:text-deep rounded-lg text-xs font-mono font-bold flex items-center gap-1.5 transition border border-accent/40">
+        <div class="flex items-center gap-2 flex-shrink-0">
+          <button onclick="requestPlayerFullscreen()" class="px-3 py-1.5 bg-surface hover:bg-white text-slate-200 hover:text-deep rounded-lg text-xs font-mono font-semibold flex items-center gap-1.5 transition border border-border">
             <i class="fa-solid fa-expand"></i> Full Screen
           </button>
           <button onclick="closeVideoModal()" class="text-textMuted hover:text-white p-2 rounded-lg hover:bg-border transition">
@@ -600,20 +707,18 @@
         </div>
       </div>
 
-      <!-- Player Frame -->
       <div class="flex-1 bg-black rounded-xl overflow-hidden relative flex items-center justify-center p-2">
         <video id="videoModalPlayer" controls playsinline preload="auto" class="w-full h-full object-contain" ondblclick="requestPlayerFullscreen()">
           Your browser does not support HTML5 video.
         </video>
-        
-        <!-- Graceful Fallback if browser/network issue -->
+
         <div id="videoErrorNotice" class="hidden text-center max-w-md space-y-3 p-6 bg-surface/90 border border-border rounded-xl">
-          <div class="w-12 h-12 rounded-full bg-accent/15 text-accent flex items-center justify-center mx-auto text-xl">
+          <div class="w-12 h-12 rounded-full bg-card text-white flex items-center justify-center mx-auto text-xl border border-border">
             <i class="fa-solid fa-code-branch"></i>
           </div>
-          <h4 class="text-sm font-bold text-white">Full Project Source Code & Documentation</h4>
+          <h4 class="text-sm font-semibold text-white">Full Project Source Code &amp; Documentation</h4>
           <p class="text-xs text-textMuted">This project is fully documented with schematics, firmware, and code on GitHub.</p>
-          <a id="videoErrorRepoBtn" href="https://github.com/krayemlouey" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-accent text-deep font-bold font-mono text-xs hover:bg-white transition">
+          <a id="videoErrorRepoBtn" href="https://github.com/krayemlouey" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white text-deep font-semibold font-mono text-xs hover:bg-slate-200 transition">
             <i class="fa-brands fa-github text-sm"></i> Open GitHub Repository
           </a>
         </div>
@@ -621,7 +726,7 @@
 
       <div class="pt-2 text-[11px] text-textMuted font-mono flex items-center justify-between flex-shrink-0">
         <span>Double-click video or click 'Full Screen' to expand</span>
-        <button onclick="requestPlayerFullscreen()" class="text-accent hover:underline">Maximize <i class="fa-solid fa-up-right-and-down-left-from-center ml-1"></i></button>
+        <button onclick="requestPlayerFullscreen()" class="text-slate-200 hover:underline">Maximize <i class="fa-solid fa-up-right-and-down-left-from-center ml-1"></i></button>
       </div>
 
     </div>
@@ -631,7 +736,7 @@
   <div id="imageModal" class="modal-overlay" onclick="closeModal('imageModal')">
     <div class="relative max-w-4xl w-full bg-card border border-border rounded-2xl overflow-hidden shadow-2xl p-4 flex flex-col max-h-[90vh]" onclick="event.stopPropagation()">
       <div class="flex items-center justify-between pb-3 mb-2 border-b border-border flex-shrink-0">
-        <h4 id="imageModalTitle" class="text-sm font-bold text-white font-mono truncate">Certificate</h4>
+        <h4 id="imageModalTitle" class="text-sm font-semibold text-white font-mono truncate">Certificate</h4>
         <button onclick="closeModal('imageModal')" class="text-textMuted hover:text-white p-1">
           <i class="fa-solid fa-xmark text-lg"></i>
         </button>
@@ -647,17 +752,17 @@
     <div class="relative max-w-4xl w-full bg-card border border-border rounded-2xl overflow-hidden shadow-2xl p-4 flex flex-col max-h-[92vh]" onclick="event.stopPropagation()">
       <div class="flex items-center justify-between pb-3 mb-3 border-b border-border flex-shrink-0">
         <div>
-          <h4 class="text-sm font-bold text-white font-mono">Local RAG Assistant (LLaMA 3.2 + FAISS)</h4>
-          <p class="text-[11px] text-textMuted">Private Q&A querying TechBoard Solutions electronic database PDF</p>
+          <h4 class="text-sm font-semibold text-white font-mono">Local RAG Assistant (LLaMA 3.2 + FAISS)</h4>
+          <p class="text-[11px] text-textMuted">Private Q&amp;A querying TechBoard Solutions electronic database PDF</p>
         </div>
         <button onclick="closeModal('ragModal')" class="text-textMuted hover:text-white p-1">
           <i class="fa-solid fa-xmark text-lg"></i>
         </button>
       </div>
 
-      <div class="flex gap-2 mb-3 font-mono text-xs flex-shrink-0">
-        <button onclick="showRagSlide(0)" id="rag-tab-0" class="px-3 py-1.5 rounded-lg bg-accent text-deep font-bold transition">1. PDF Database</button>
-        <button onclick="showRagSlide(1)" id="rag-tab-1" class="px-3 py-1.5 rounded-lg bg-surface text-textMuted border border-border hover:text-white transition">2. Query: Contact & Stock</button>
+      <div class="flex flex-wrap gap-2 mb-3 font-mono text-xs flex-shrink-0">
+        <button onclick="showRagSlide(0)" id="rag-tab-0" class="px-3 py-1.5 rounded-lg bg-white text-deep font-semibold transition">1. PDF Database</button>
+        <button onclick="showRagSlide(1)" id="rag-tab-1" class="px-3 py-1.5 rounded-lg bg-surface text-textMuted border border-border hover:text-white transition">2. Query: Contact &amp; Stock</button>
         <button onclick="showRagSlide(2)" id="rag-tab-2" class="px-3 py-1.5 rounded-lg bg-surface text-textMuted border border-border hover:text-white transition">3. Query: Pricing</button>
       </div>
 
@@ -670,25 +775,51 @@
 
   <!-- JAVASCRIPT CONTROLLERS -->
   <script>
-    // Tab Switcher (Profile vs Projects)
+    // 3-Tab Switcher (Présentation -> Projects -> Certifications)
     function switchTab(tab) {
-      const viewProfile = document.getElementById('view-profile');
-      const viewProjects = document.getElementById('view-projects');
-      const btnProfile = document.getElementById('tab-profile');
-      const btnProjects = document.getElementById('tab-projects');
+      const views = {
+        presentation: document.getElementById('view-presentation'),
+        projects: document.getElementById('view-projects'),
+        certifications: document.getElementById('view-certifications')
+      };
+      const btns = {
+        presentation: document.getElementById('tab-presentation'),
+        projects: document.getElementById('tab-projects'),
+        certifications: document.getElementById('tab-certifications')
+      };
 
-      if (tab === 'profile') {
-        viewProfile.classList.remove('hidden');
-        viewProjects.classList.add('hidden');
-        btnProfile.className = 'tab-btn active px-4 py-1.5 rounded-lg transition font-semibold';
-        btnProjects.className = 'tab-btn px-4 py-1.5 rounded-lg transition text-textMuted hover:text-white';
+      Object.keys(views).forEach(key => {
+        if (key === tab) {
+          views[key].classList.remove('hidden');
+          btns[key].className = 'tab-btn active px-3 sm:px-4 py-1.5 rounded-lg transition';
+        } else {
+          views[key].classList.add('hidden');
+          btns[key].className = 'tab-btn px-3 sm:px-4 py-1.5 rounded-lg transition text-textMuted hover:text-white';
+        }
+      });
+
+      const mainEl = document.getElementById('main-scroll');
+      if (mainEl) mainEl.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Projects Pagination (Page 1 vs Page 2)
+    function showProjectPage(pageNum) {
+      const p1 = document.getElementById('projects-page-1');
+      const p2 = document.getElementById('projects-page-2');
+      const b1 = document.getElementById('proj-page-btn-1');
+      const b2 = document.getElementById('proj-page-btn-2');
+
+      if (pageNum === 1) {
+        p1.classList.remove('hidden');
+        p2.classList.add('hidden');
+        b1.className = 'page-btn active px-3.5 py-1.5 rounded-lg border border-border bg-card transition';
+        b2.className = 'page-btn px-3.5 py-1.5 rounded-lg border border-border bg-card text-textMuted hover:text-white transition';
       } else {
-        viewProfile.classList.add('hidden');
-        viewProjects.classList.remove('hidden');
-        btnProjects.className = 'tab-btn active px-4 py-1.5 rounded-lg transition font-semibold';
-        btnProfile.className = 'tab-btn px-4 py-1.5 rounded-lg transition text-textMuted hover:text-white';
+        p1.classList.add('hidden');
+        p2.classList.remove('hidden');
+        b2.className = 'page-btn active px-3.5 py-1.5 rounded-lg border border-border bg-card transition';
+        b1.className = 'page-btn px-3.5 py-1.5 rounded-lg border border-border bg-card text-textMuted hover:text-white transition';
       }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     // Video Modal
@@ -760,7 +891,7 @@
       for (let i = 0; i < 3; i++) {
         const btn = document.getElementById(`rag-tab-${i}`);
         if (i === idx) {
-          btn.className = 'px-3 py-1.5 rounded-lg bg-accent text-deep font-bold transition';
+          btn.className = 'px-3 py-1.5 rounded-lg bg-white text-deep font-semibold transition';
         } else {
           btn.className = 'px-3 py-1.5 rounded-lg bg-surface text-textMuted border border-border hover:text-white transition';
         }
